@@ -1,0 +1,24 @@
+---
+layout: layouts/base.njk
+title: DeepThought
+permalink: /
+---
+{% import "macros.njk" as macros %}
+<section class="section">
+  <div class="container">
+    <div class="has-text-centered">
+      <h1 class="title is-2">{{ site.title }}</h1>
+      <p class="subtitle is-4">{{ site.description }}</p>
+      {% if site.extra.author.avatar %}
+      <figure class="image is-flex is-justify-content-center is-align-items-center">
+        <img class="is-rounded" src="{{ site.extra.author.avatar }}" style="max-width: 192px" alt="{{ site.extra.author.name }}">
+      </figure>
+      {% endif %}
+      {{ macros.social_links(site.extra.social, site) }}
+    </div>
+    <div class="content">
+      <p><strong>DeepThought</strong> is a computer that was created by a pan-dimensional, hyper-intelligent species of beings to come up with the Answer to The Ultimate Question of Life, the Universe, and Everything.</p>
+      <p>The answer turned out to be <strong>42</strong>, and the real problem was that no one knew what the question was.</p>
+    </div>
+  </div>
+</section>

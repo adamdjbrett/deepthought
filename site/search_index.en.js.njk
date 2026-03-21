@@ -1,0 +1,21 @@
+---
+permalink: /search_index.en.js
+eleventyExcludeFromCollections: true
+---
+window.searchIndex = (function () {
+  var index = elasticlunr(function () {
+    this.setRef("ref");
+    this.addField("title");
+    this.addField("body");
+  });
+
+  {% for post in collections.posts %}
+  index.addDoc({
+    ref: {{ post.url | dump | safe }},
+    title: {{ (post.data.title or "") | dump | safe }},
+    body: {{ ((post.templateContent or "") | striptags | replace("\n", " ") | replace("\r", " ")) | dump | safe }}
+  });
+  {% endfor %}
+
+  return index.toJSON();
+})();

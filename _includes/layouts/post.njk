@@ -1,0 +1,72 @@
+{% extends "layouts/base.njk" %}
+{% import "macros.njk" as macros %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <article class="box">
+          <h1 class="title">{{ title }}</h1>
+          {% if description %}
+          <p class="subtitle">{{ description }}</p>
+          {% endif %}
+          <div class="columns is-multiline is-gapless">
+            <div class="column is-8">
+              {{ macros.page_publish_metadata(date, site) }}
+            </div>
+            <div class="column is-4 has-text-right-desktop">
+              {{ macros.page_content_metadata(content) }}
+            </div>
+            <div class="column">
+              {% if categories and categories.length %}
+              {{ macros.render_categories(categories) }}
+              {% endif %}
+            </div>
+            <div class="column has-text-right-desktop">
+              {% if tags and tags.length %}
+              {{ macros.render_tags(tags) }}
+              {% endif %}
+            </div>
+          </div>
+          <div class="content mt-2">
+            {{ content | safe }}
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block comment %}
+{% if comments and site.extra.commenting.disqus %}
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <div id="disqus_thread"></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block custom_js %}
+{% if comments and site.extra.commenting.disqus %}
+<script>
+  var disqus_config = function () {
+    this.page.url = {{ (page.url | absoluteUrl(site.url)) | dump | safe }};
+    this.page.identifier = {{ page.url | dump | safe }};
+  };
+
+  (function () {
+    var d = document, s = d.createElement("script");
+    s.src = "https://{{ site.extra.commenting.disqus }}.disqus.com/embed.js";
+    s.setAttribute("data-timestamp", +new Date());
+    (d.head || d.body).appendChild(s);
+  })();
+</script>
+{% endif %}
+{% endblock %}

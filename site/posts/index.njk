@@ -1,0 +1,77 @@
+---
+layout: layouts/base.njk
+title: Posts
+description: "Blog posts accumulated over time."
+pagination:
+  data: collections.posts
+  size: 5
+  alias: pagedPosts
+permalink: "/posts/{% if pagination.pageNumber > 0 %}{{ pagination.pageNumber + 1 }}/{% endif %}index.html"
+---
+{% import "macros.njk" as macros %}
+<section class="section">
+  <div class="container">
+    <div class="has-text-centered">
+      <h1 class="title is-2">Posts</h1>
+      <p class="subtitle is-4">Blog posts accumulated over time.</p>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-9">
+        {% for post in pagedPosts %}
+        <article class="box">
+          <h2 class="title">
+            <a class="has-text-dark" href="{{ post.url }}">{{ post.data.title }}</a>
+          </h2>
+          {% if post.data.description %}
+          <p class="subtitle">{{ post.data.description }}</p>
+          {% endif %}
+          <div class="columns is-multiline is-gapless">
+            <div class="column is-8">
+              {{ macros.page_publish_metadata(post.date, site) }}
+            </div>
+            <div class="column is-4 has-text-right-desktop">
+              {{ macros.page_content_metadata(post.templateContent) }}
+            </div>
+          </div>
+          <div class="content mt-2">
+            {% set teaser = post.data.excerpt or post.data.description or (post.templateContent | striptags | truncate(280, true, "...")) %}
+            {{ teaser | safe }}
+            <a class="has-text-danger-dark has-text-weight-semibold" href="{{ post.url }}">
+              Read More
+              <span class="icon is-small"><i class="fas fa-arrow-right fa-xs"></i></span>
+            </a>
+          </div>
+          <div class="columns">
+            <div class="column">
+              {% if post.data.categories and post.data.categories.length %}
+              {{ macros.render_categories(post.data.categories) }}
+              {% endif %}
+            </div>
+            <div class="column has-text-right-desktop">
+              {% if post.data.tags and post.data.tags.length %}
+              {{ macros.render_tags(post.data.tags) }}
+              {% endif %}
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% if pagination.href.previous or pagination.href.next %}
+    <div class="columns is-centered">
+      <div class="column is-9">
+        <nav class="pagination is-centered" role="navigation" aria-label="pagination">
+          <a class="pagination-previous" href="{{ pagination.href.previous }}" {% if not pagination.href.previous %}disabled{% endif %}>
+            <span class="icon"><i class="fas fa-angle-double-left"></i></span>
+            Previous
+          </a>
+          <a class="pagination-next" href="{{ pagination.href.next }}" {% if not pagination.href.next %}disabled{% endif %}>
+            Next page
+            <span class="icon"><i class="fas fa-angle-double-right"></i></span>
+          </a>
+        </nav>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>

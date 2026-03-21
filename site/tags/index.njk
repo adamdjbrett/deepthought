@@ -1,0 +1,24 @@
+---
+layout: layouts/base.njk
+title: Tags
+permalink: /tags/
+---
+<section class="section">
+  <div class="container">
+    <div class="has-text-centered">
+      <h1 class="title is-2">
+        <span class="icon"><i class="fas fa-tags"></i></span>
+        Tags
+      </h1>
+      <p class="subtitle is-4">{{ collections.tagList | length }} tags in total</p>
+      <p>
+        {% for tag in collections.tagList %}
+        <a href="/tags/{{ tag | slugify }}/" class="mr-4">
+          <span class="icon"><i class="fas fa-tag"></i></span>
+          <span>{{ tag }}</span>
+        </a>
+        {% endfor %}
+      </p>
+    </div>
+  </div>
+</section>

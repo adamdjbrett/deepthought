@@ -1,0 +1,72 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.tagList
+  size: 1
+  alias: tag
+permalink: "/tags/{{ tag | slugify }}/index.html"
+---
+{% import "macros.njk" as macros %}
+<header class="hero">
+  <div class="hero-body pb-0">
+    <div class="container">
+      <div class="has-text-centered">
+        <h1 class="title">
+          <span class="icon-text">
+            <span class="icon"><i class="fas fa-tag"></i></span>
+            <span>{{ tag }}</span>
+          </span>
+        </h1>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-9">
+        {% for post in collections.posts %}
+        {% if post.data.tags and (tag in post.data.tags) %}
+        <article class="box">
+          <h2 class="title">
+            <a href="{{ post.url }}">{{ post.data.title }}</a>
+          </h2>
+          {% if post.data.description %}
+          <p class="subtitle">{{ post.data.description }}</p>
+          {% endif %}
+          <div class="columns is-multiline is-gapless">
+            <div class="column is-8">
+              {{ macros.page_publish_metadata(post.date, site) }}
+            </div>
+            <div class="column is-4 has-text-right-desktop">
+              {{ macros.page_content_metadata(post.templateContent) }}
+            </div>
+          </div>
+          <div class="content mt-2">
+            {% set teaser = post.data.excerpt or post.data.description or (post.templateContent | striptags | truncate(280, true, "...")) %}
+            {{ teaser | safe }}
+            <a href="{{ post.url }}">
+              Read More
+              <span class="icon is-small"><i class="fas fa-arrow-right fa-xs"></i></span>
+            </a>
+          </div>
+          <div class="columns">
+            <div class="column">
+              {% if post.data.categories and post.data.categories.length %}
+              {{ macros.render_categories(post.data.categories) }}
+              {% endif %}
+            </div>
+            <div class="column has-text-right-desktop">
+              {% if post.data.tags and post.data.tags.length %}
+              {{ macros.render_tags(post.data.tags) }}
+              {% endif %}
+            </div>
+          </div>
+        </article>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

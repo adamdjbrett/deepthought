@@ -1,0 +1,76 @@
+{
+  "title": "DeepThought",
+  "description": "The Answer to the Ultimate Question of Life, the Universe, and Everything is 42.",
+  "language": "en",
+  "url": "",
+  "generate_feed": true,
+  "feed_filename": "rss.xml",
+  "extra": {
+    "navbar_items": [
+      {
+        "code": "en",
+        "nav_items": [
+          { "url": "/", "name": "Home" },
+          { "url": "/posts", "name": "Posts" },
+          { "url": "/docs", "name": "Docs" },
+          { "url": "/tags", "name": "Tags" },
+          { "url": "/categories", "name": "Categories" }
+        ]
+      }
+    ],
+    "favicon": {
+      "favicon_16x16": "/icons/favicon-16x16.png",
+      "favicon_32x32": "/icons/favicon-32x32.png",
+      "apple_touch_icon": "/icons/apple-touch-icon.png",
+      "safari_pinned_tab": "/icons/safari-pinned-tab.svg",
+      "webmanifest": "/icons/site.webmanifest"
+    },
+    "author": {
+      "name": "DeepThought",
+      "avatar": "/images/avatar.png"
+    },
+    "social": {
+      "facebook": "RatanShreshtha",
+      "twitter": "RatanShreshtha",
+      "linkedin": "ratanshreshtha",
+      "instagram": "RatanShreshtha",
+      "twitch": "RatanShreshtha",
+      "tumblr": "RatanShreshtha",
+      "reddit": "RatanShreshtha",
+      "discord": "RatanShreshtha",
+      "mastodon_username": "@RatanShreshtha",
+      "mastodon_server": "mastodon.social",
+      "github": "RatanShreshtha",
+      "bitbucket": "RatanShreshtha",
+      "gitlab": "ratanshreshtha",
+      "behance": "RatanShreshtha",
+      "stackoverflow": "3728911",
+      "medium": "RatanShreshtha",
+      "dev": "RatanShreshtha",
+      "soundcloud": "RatanShreshtha",
+      "keybase": "RatanShreshtha",
+      "email": "deepthought@gmail.com",
+      "googleplay": "RatanShreshtha",
+      "youtube": "RatanShreshtha",
+      "google_scholar": "RatanShreshtha",
+      "orcid": "RatanShreshtha"
+    },
+    "analytics": {
+      "google": "G-JPHGX4YXVE"
+    },
+    "commenting": {
+      "disqus": "deepthought-theme"
+    },
+    "katex": {
+      "enabled": true,
+      "auto_render": true
+    },
+    "chart": { "enabled": true },
+    "mermaid": { "enabled": true },
+    "galleria": { "enabled": true },
+    "mapbox": {
+      "enabled": true,
+      "access_token": "YOUR_MAPBOX_ACCESS_TOKEN"
+    }
+  }
+}

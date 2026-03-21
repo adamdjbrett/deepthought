@@ -1,0 +1,24 @@
+---
+layout: layouts/base.njk
+title: Categories
+permalink: /categories/
+---
+<section class="section">
+  <div class="container">
+    <div class="has-text-centered">
+      <h1 class="title is-2">
+        <span class="icon"><i class="fas fa-cubes"></i></span>
+        Categories
+      </h1>
+      <p class="subtitle is-4">{{ collections.categoryList | length }} categories in total</p>
+      <p>
+        {% for category in collections.categoryList %}
+        <a href="/categories/{{ category | slugify }}/" class="mr-4">
+          <span class="icon"><i class="fas fa-cube"></i></span>
+          <span>{{ category }}</span>
+        </a>
+        {% endfor %}
+      </p>
+    </div>
+  </div>
+</section>
