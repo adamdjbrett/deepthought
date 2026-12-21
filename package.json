@@ -4,9 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "npm run build:css && rm -rf _site && eleventy --config=eleventy.config.js && pagefind --site _site --glob \"**/*.html\"",
-    "start": "npm run build:css && eleventy --serve --config=eleventy.config.js --incremental",
-    "build:css": "node scripts/build-css.mjs"
+    "build": "npm run build:css && rm -rf _site && eleventy && pagefind --site _site --glob \"**/*.html\"",
+    "start": "npm run dev",
+    "build:css": "node scripts/build-css.mjs",
+    "dev": "npm run build:css && eleventy --incremental --serve --port=8080"
   },
   "engines": {
     "node": ">=24",
